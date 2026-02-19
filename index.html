@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tragedy of the Commons – Fishing Game (Collapse @ 2)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Tragedy of the Commons – Fishing Simulation</h1>
+    <p>Rules: If stock exceeds carrying capacity (<strong>K</strong>) after growth → crash to <strong>50% of K</strong>. If stock drops to <strong>2 fish or fewer after harvest</strong> → <strong>game over</strong> (collapse).</p>
+  </header>
+
+  <section class="top">
+    <div class="controls">
+      <div class="row">
+        <label for="harvest">Fish to harvest (0–20):</label>
+        <input type="number" id="harvest" min="0" max="20" value="3" />
+        <button id="play">Fish</button>
+      </div>
+      <div class="params">
+        <label>K (carrying capacity): <input type="number" id="K" value="100" min="20" max="1000" /></label>
+        <label>r (growth rate): <input type="number" id="r" value="0.35" step="0.05" min="0.05" max="1.5" /></label>
+      </div>
+    </div>
+
+    <div class="remaining">
+      <div class="label">Remaining Fish</div>
+      <div class="value" id="popOut">100</div>
+      <div class="round">Round <span id="roundOut">1</span> / 20</div>
+    </div>
+  </section>
+
+  <section class="world">
+    <div class="river" id="river">
+      <div class="fisher" title="Fisher">🎣</div>
+      <div class="basket" title="Basket">🧺</div>
+    </div>
+  </section>
+
+  <section class="messages">
+    <p id="event" class="event"></p>
+    <p id="warning" class="warn"></p>
+  </section>
+
+  <section class="chartwrap">
+    <h2>Fish Caught per Round</h2>
+    <svg id="chart" viewBox="0 0 600 260" role="img" aria-label="Bar chart of fish caught per round">
+      <desc>Bars showing number of fish harvested in each round</desc>
+      <rect x="0" y="0" width="600" height="220" fill="#f8fbff" stroke="#dbe8f6"/>
+      <line x1="40" y1="200" x2="580" y2="200" stroke="#7fb3d5" stroke-width="1"/>
+      <line x1="40" y1="20" x2="40" y2="200" stroke="#7fb3d5" stroke-width="1"/>
+      <g id="bars"></g>
+      <g id="yTicks"></g>
+      <g id="xTicks"></g>
+    </svg>
+  </section>
+
+  <footer>
+    <p class="hint">Under‑harvesting too long can cause an <em>overshoot</em> beyond K → immediate crash to 50% of K. Over‑harvesting can push stock ≤ 2 → <strong>immediate collapse</strong>.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

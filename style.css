@@ -1,0 +1,23 @@
+:root{--water:#cfefff;--bank:#f3f7ff;--accent:#1f4e79;--rem:#1a6cff}
+body{font-family:Arial,Helvetica,sans-serif;margin:24px;line-height:1.5;color:#222}
+header h1{margin:0 0 6px 0;color:var(--accent)}
+.top{display:grid;grid-template-columns:1fr 260px;gap:16px;align-items:start}
+.controls .row{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.params{display:flex;gap:20px;margin:10px 0}
+.params label{background:#f7f9fc;border:1px solid #dde3ea;border-radius:8px;padding:8px}
+.remaining{background:#eef4ff;border:2px solid #c7d7ff;border-radius:12px;padding:12px;text-align:center}
+.remaining .label{font-weight:700;color:#335}
+.remaining .value{font-size:48px;font-weight:900;color:var(--rem);line-height:1}
+.remaining .round{margin-top:6px;color:#445}
+.world{margin-top:16px}
+.river{position:relative;height:160px;background:linear-gradient(180deg,var(--bank) 0 20%, var(--water) 20%)}
+.fisher{position:absolute;left:12px;top:20px;font-size:42px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.15))}
+.basket{position:absolute;right:16px;bottom:8px;font-size:36px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.15))}
+.fish{position:absolute;left:60px;top:60px;font-size:28px;opacity:0;}
+@keyframes swimCatch{0%{left:60px;top:60px;opacity:0}10%{opacity:1}70%{left:70%;top:85px;transform:rotate(15deg)}100%{left:calc(100% - 40px);top:120px;opacity:0}}
+.catch{animation:swimCatch 900ms ease-in forwards}
+.event{color:#6a1b9a;font-weight:bold}
+.warn{color:#b30000;font-weight:bold}
+.chartwrap{margin-top:18px}
+svg text{font-family:Arial,Helvetica,sans-serif}
+button:disabled{opacity:.6;cursor:not-allowed}
